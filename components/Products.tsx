@@ -22,7 +22,8 @@ const Products: React.FC = () => {
           <div className="w-24 h-1 bg-gold mx-auto mt-6"></div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Flex-wrap instead of grid so an incomplete last row is centred */}
+        <div className="flex flex-wrap justify-center gap-6">
           {PRODUCTS.map((product, index) => (
             <motion.div
               key={product.id}
@@ -30,7 +31,7 @@ const Products: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="group relative h-96 cursor-pointer overflow-hidden rounded-2xl"
+              className="group relative h-96 w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] cursor-pointer overflow-hidden rounded-2xl"
               onClick={() => setSelectedProduct(product)}
             >
               {/* Image */}

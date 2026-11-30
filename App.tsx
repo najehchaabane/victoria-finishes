@@ -11,7 +11,7 @@ function ScrollToTop() {
   return null;
 }
 import HomePage from './pages/HomePage';
-import ItalianDecorativePaint from './pages/ItalianDecorativePaint';
+// Hidden for now (files kept): import ItalianDecorativePaint from './pages/ItalianDecorativePaint';
 import VinylWrap from './pages/VinylWrap';
 import WallPanel from './pages/WallPanel';
 import SoundproofPanel from './pages/SoundproofPanel';
@@ -26,7 +26,7 @@ function App() {
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/products/italian-decorative-paint" element={<ItalianDecorativePaint />} />
+        {/* Hidden for now: <Route path="/products/italian-decorative-paint" element={<ItalianDecorativePaint />} /> */}
         <Route path="/products/vinyl-wrap" element={<VinylWrap />} />
         <Route path="/products/modern-wall-panel" element={<WallPanel />} />
         <Route path="/products/soundproof-panel" element={<SoundproofPanel />} />

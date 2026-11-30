@@ -18,9 +18,8 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
 
   // Map product IDs to their routes
   const productRoutes: Record<string, string> = {
-    'p1': '/products/italian-decorative-paint',
     'p2': '/products/vinyl-wrap',
-    'p3': '#', // Italian Wallpaper - not implemented yet
+    'p3': '#', // 3D Wallpaper - coming soon
     'p4': '/products/modern-wall-panel',
     'p5': '/products/waterproof-panel',
     'p6': '/products/soundproof-panel',
@@ -115,6 +114,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
                 </div>
               )}
 
+              {product.features.length > 0 && (
               <div>
                 <h5 className="font-serif font-bold text-charcoal mb-2 text-xs uppercase">Key Advantages</h5>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -130,6 +130,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
                   ))}
                 </ul>
               </div>
+              )}
             </div>
 
             {/* Two Buttons Side-by-Side */}

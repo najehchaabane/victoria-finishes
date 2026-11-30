@@ -7,9 +7,8 @@ export const NAV_ITEMS: NavItem[] = [
   {
     label: 'Products',
     dropdown: [
-      { label: 'Italian Decorative Paint', href: '/products/italian-decorative-paint', enabled: true },
       { label: 'Premium Vinyl Wrap', href: '/products/vinyl-wrap', enabled: true },
-      { label: 'Italian Wallpaper', href: '#', enabled: false },
+      { label: '3D Wallpaper', href: '#', enabled: false },
       { label: 'Modern Wall Panel', href: '/products/modern-wall-panel', enabled: true },
       { label: 'Waterproof Panel', href: '/products/waterproof-panel', enabled: true },
       { label: 'Soundproof Panel', href: '/products/soundproof-panel', enabled: true },
@@ -23,6 +22,8 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const PRODUCTS: Product[] = [
+  /* Italian Decorative Paint - hidden for now. To restore, uncomment this block,
+     the route in App.tsx, the menu item above and 'p1' in components/ProductModal.tsx.
   {
     id: 'p1',
     title: 'Italian Decorative Paint',
@@ -36,6 +37,7 @@ export const PRODUCTS: Product[] = [
     features: ['Washable', 'Durable', 'Unique Texture', 'Eco-friendly Base'],
     technicalIcons: ['Droplets', 'ShieldCheck', 'Layers', 'Leaf']
   },
+  */
   {
     id: 'p2',
     title: 'Premium Vinyl Wrap',
@@ -56,12 +58,11 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'p3',
-    title: 'Italian Wallpaper',
-    subtitle: 'Modern Elegance',
-    description: 'Exquisite Italian wallpaper collections that bring warmth, depth, and character to any room.',
+    title: '3D Wallpaper',
+    subtitle: 'Coming Soon',
+    description: 'Our 3D wallpaper collection is coming soon. Contact us or visit the showroom to learn more.',
     image: getAssetPath('/assets/showroom-003.jpg'),
-    features: ['High Resolution Print', 'Textured Surface', 'Fade Resistant', 'Premium Paper Quality'],
-    technicalIcons: ['Sparkles', 'Layers', 'ShieldCheck', 'CheckCircle2']
+    features: [],
   },
   {
     id: 'p4',
