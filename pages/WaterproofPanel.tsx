@@ -42,7 +42,7 @@ const WaterproofPanel: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl md:text-5xl lg:text-5xl font-serif font-bold text-charcoal mb-4 leading-tight"
             >
-              WATERPROOF WALL PANELS
+              QUICK BATH WALL PANELS
             </motion.h2>
             <motion.h3
               initial={{ opacity: 0, y: 20 }}
