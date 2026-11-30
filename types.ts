@@ -23,14 +23,15 @@ export interface GalleryItem {
   title: string;
 }
 
+// Menu labels come from the dictionary: t.nav[key] and t.nav.productLinks[key].
 export interface NavItem {
-  label: string;
+  key: 'home' | 'about' | 'products' | 'showroom' | 'gallery' | 'contact';
   href?: string;  // Optional for items with dropdowns
   dropdown?: NavDropdownItem[];  // Optional dropdown items
 }
 
 export interface NavDropdownItem {
-  label: string;
+  key: 'vinylWrap' | 'wallpaper3d' | 'wallPanel' | 'waterproof' | 'soundproof' | 'decking' | 'siding';
   href: string;
   enabled: boolean;  // To disable/enable menu items
 }

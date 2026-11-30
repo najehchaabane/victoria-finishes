@@ -2,8 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { LiquidGlass } from '@liquidglass/react';
 import { getAssetPath } from '../utils/paths';
+import { useLang } from '../i18n/LanguageContext';
 
 const About: React.FC = () => {
+  const { t } = useLang();
   return (
     <section id="about" className="pt-24 md:pt-32 pb-16 md:pb-24 bg-white">
       <div className="container mx-auto px-6">
@@ -18,24 +20,24 @@ const About: React.FC = () => {
             className="lg:w-1/2"
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-gold mb-4 leading-tight">
-              Why Victoria Finishes
+              {t.about.title}
             </h2>
             <p className="text-gray-600 text-lg md:text-xl leading-relaxed mb-10">
-              Premium materials. Refined craftsmanship. <br /> Precision in every detail.
+              {t.about.intro1} <br /> {t.about.intro2}
             </p>
 
             <div className="space-y-8">
               <div>
-                <h3 className="text-2xl md:text-3xl font-semibold text-charcoal mb-3">Our Mission</h3>
+                <h3 className="text-2xl md:text-3xl font-semibold text-charcoal mb-3">{t.about.missionTitle}</h3>
                 <p className="text-gray-600 text-lg md:text-xl leading-relaxed">
-                  To elevate interiors with sophisticated, lasting surface transformations.
+                  {t.about.mission}
                 </p>
               </div>
 
               <div>
-                <h3 className="text-2xl md:text-3xl font-semibold text-charcoal mb-3">Our Approach</h3>
+                <h3 className="text-2xl md:text-3xl font-semibold text-charcoal mb-3">{t.about.approachTitle}</h3>
                 <p className="text-gray-600 text-lg md:text-xl leading-relaxed">
-                  Your vision, executed with expertise and uncompromising quality.
+                  {t.about.approach}
                 </p>
               </div>
             </div>
@@ -52,7 +54,7 @@ const About: React.FC = () => {
             <div className="relative overflow-hidden shadow-2xl rounded-lg">
               <img
                 src={getAssetPath('/assets/about-001.jpg')}
-                alt="Craftsman working"
+                alt={t.about.imageAlt}
                 className="w-full h-[400px] lg:h-[420px] object-cover object-center"
               />
 
@@ -60,7 +62,7 @@ const About: React.FC = () => {
               <LiquidGlass className="absolute bottom-8 -left-6 max-w-xs">
                 <div className="backdrop-blur-2xl bg-charcoal/90 border border-white/20 text-white p-8 shadow-2xl rounded-lg">
                   <p className="font-serif italic text-lg text-center">
-                    "Authentic materials and designs you can see, touch, and feel."
+                    {t.about.quote}
                   </p>
                 </div>
               </LiquidGlass>

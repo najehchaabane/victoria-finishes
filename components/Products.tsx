@@ -1,30 +1,35 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { PRODUCTS } from '../constants';
+import { getProducts } from '../constants';
+import { useLang } from '../i18n/LanguageContext';
 import { Product } from '../types';
 import ProductModal from './ProductModal';
 import { LiquidGlass } from '@liquidglass/react';
 
 const Products: React.FC = () => {
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const { t } = useLang();
+  const products = getProducts(t);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // Look the product up by id so an open pop-up follows a language switch
+  const selectedProduct: Product | null = products.find((p) => p.id === selectedId) ?? null;
 
   return (
     <section id="products" className="pt-32 pb-20 bg-off-white">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h4 className="text-gold text-sm font-bold tracking-[0.25em] uppercase mb-5">
-            Our Products
+            {t.products.eyebrow}
           </h4>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-charcoal mb-4 leading-tight">
-            Creative Solutions <br /> & Modern Touch
+            {t.products.title1} <br /> {t.products.title2}
           </h2>
           <div className="w-24 h-1 bg-gold mx-auto mt-6"></div>
         </div>
 
         {/* Flex-wrap instead of grid so an incomplete last row is centred */}
         <div className="flex flex-wrap justify-center gap-6">
-          {PRODUCTS.map((product, index) => (
+          {products.map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 30 }}
@@ -32,7 +37,7 @@ const Products: React.FC = () => {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
               className="group relative h-96 w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)] cursor-pointer overflow-hidden rounded-2xl"
-              onClick={() => setSelectedProduct(product)}
+              onClick={() => setSelectedId(product.id)}
             >
               {/* Image */}
               <div className="absolute inset-0 bg-gray-200">
@@ -65,7 +70,7 @@ const Products: React.FC = () => {
                     {/* View Details - Slides up and fades in on hover with delay */}
                     <div className="overflow-hidden max-h-0 group-hover:max-h-16 transition-all duration-500 ease-in-out delay-75">
                       <div className="flex items-center justify-center gap-2 text-gold text-sm md:text-base font-semibold uppercase tracking-wider mt-3 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-500 ease-in-out delay-75">
-                        View Details <ArrowRight size={18} />
+                        {t.common.viewDetails} <ArrowRight size={18} />
                       </div>
                     </div>
                   </div>
@@ -78,7 +83,7 @@ const Products: React.FC = () => {
 
       <ProductModal 
         product={selectedProduct} 
-        onClose={() => setSelectedProduct(null)} 
+        onClose={() => setSelectedId(null)} 
       />
     </section>
   );

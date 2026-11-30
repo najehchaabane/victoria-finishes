@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { Product } from '../types';
 import BenefitIcon from './BenefitIcon';
+import { useLang } from '../i18n/LanguageContext';
 
 interface ProductModalProps {
   product: Product | null;
@@ -12,7 +13,7 @@ interface ProductModalProps {
 
 const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
   const navigate = useNavigate();
-  const location = useLocation();
+  const { t, localePath, isHome } = useLang();
 
   if (!product) return null;
 
@@ -32,15 +33,15 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
   const handleSeeMoreDetails = () => {
     if (hasProductPage) {
       onClose();
-      navigate(productRoutes[product.id]);
+      navigate(localePath(productRoutes[product.id]));
     }
   };
 
   const handleBookConsultation = () => {
     onClose();
     // Navigate to home with showroom hash if not already there
-    if (location.pathname !== '/') {
-      navigate('/#showroom');
+    if (!isHome) {
+      navigate(localePath('/#showroom'));
     } else {
       const element = document.getElementById('showroom');
       if (element) {
@@ -87,7 +88,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
           {/* Content Side */}
           <div className="w-full md:w-1/2 p-6 md:p-8 bg-white rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none flex flex-col justify-center">
             <h4 className="text-gold text-xs font-bold uppercase tracking-widest mb-2">
-              Product Details
+              {t.productModal.eyebrow}
             </h4>
             <h2 className="text-2xl md:text-3xl font-serif font-bold text-charcoal mb-1">
               {product.title}
@@ -103,7 +104,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
             <div className="space-y-4">
               {product.subProducts && (
                 <div>
-                  <h5 className="font-serif font-bold text-charcoal mb-2 text-xs uppercase">Available Collections</h5>
+                  <h5 className="font-serif font-bold text-charcoal mb-2 text-xs uppercase">{t.productModal.collections}</h5>
                   <div className="flex flex-wrap gap-1.5">
                     {product.subProducts.map((sub, index) => (
                       <span key={index} className="px-2 py-0.5 bg-off-white text-gray-600 text-xs uppercase tracking-wide border border-gray-100">
@@ -116,7 +117,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
 
               {product.features.length > 0 && (
               <div>
-                <h5 className="font-serif font-bold text-charcoal mb-2 text-xs uppercase">Key Advantages</h5>
+                <h5 className="font-serif font-bold text-charcoal mb-2 text-xs uppercase">{t.productModal.advantages}</h5>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {product.features.map((feature, index) => (
                     <li key={index} className="flex items-center gap-2 text-xs text-gray-700">
@@ -144,14 +145,14 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) => {
                     : 'bg-gray-200 text-gray-400 cursor-not-allowed'
                 }`}
               >
-                See More Details
+                {t.productModal.seeMore}
               </button>
 
               <button
                 onClick={handleBookConsultation}
                 className="flex-1 text-center bg-charcoal text-white py-4 font-semibold uppercase tracking-wider text-sm hover:bg-gold transition-colors rounded-lg shadow-md"
               >
-                Book Consultation
+                {t.common.bookConsultation}
               </button>
             </div>
           </div>

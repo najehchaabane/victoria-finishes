@@ -1,124 +1,101 @@
 import { Product, GalleryItem, NavItem } from './types';
 import { getAssetPath } from './utils/paths';
+import type { Dict } from './i18n/en';
 
+// Labels: t.nav[key] / t.nav.productLinks[key] in i18n/en.ts and i18n/fr.ts.
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '#about' },
+  { key: 'home', href: '/' },
+  { key: 'about', href: '#about' },
   {
-    label: 'Products',
+    key: 'products',
     dropdown: [
-      { label: 'Premium Vinyl Wrap', href: '/products/vinyl-wrap', enabled: true },
-      { label: '3D Wallpaper', href: '#', enabled: false },
-      { label: 'Modern Wall Panel', href: '/products/modern-wall-panel', enabled: true },
-      { label: 'Waterproof Panel', href: '/products/waterproof-panel', enabled: true },
-      { label: 'Soundproof Panel', href: '/products/soundproof-panel', enabled: true },
-      { label: 'Composite Decking', href: '/products/composite-decking', enabled: true },
-      { label: 'Composite Siding', href: '/products/composite-siding', enabled: true },
+      { key: 'vinylWrap', href: '/products/vinyl-wrap', enabled: true },
+      { key: 'wallpaper3d', href: '#', enabled: false },
+      { key: 'wallPanel', href: '/products/modern-wall-panel', enabled: true },
+      { key: 'waterproof', href: '/products/waterproof-panel', enabled: true },
+      { key: 'soundproof', href: '/products/soundproof-panel', enabled: true },
+      { key: 'decking', href: '/products/composite-decking', enabled: true },
+      { key: 'siding', href: '/products/composite-siding', enabled: true },
     ]
   },
-  { label: 'Showroom', href: '#showroom' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Contact', href: '#contact' },
+  { key: 'showroom', href: '#showroom' },
+  { key: 'gallery', href: '#gallery' },
+  { key: 'contact', href: '#contact' },
 ];
 
-export const PRODUCTS: Product[] = [
-  /* Italian Decorative Paint - hidden for now. To restore, uncomment this block,
-     the route in App.tsx, the menu item above and 'p1' in components/ProductModal.tsx.
-  {
-    id: 'p1',
-    title: 'Italian Decorative Paint',
-    subtitle: 'Artistic Finishes',
-    description: 'Premium Italian decorative paints providing unique textures and sophisticated finishes for modern interiors.',
-    image: getAssetPath('/assets/showroom-001.jpg'),
-    subProducts: [
-      'Klondike Light', 'Sabulador', 'Steavel', 'Valsatin',
-      'Rococo Stucco Veneziano', 'Meteore 8', 'Meteore 10 Cemento'
-    ],
-    features: ['Washable', 'Durable', 'Unique Texture', 'Eco-friendly Base'],
-    technicalIcons: ['Droplets', 'ShieldCheck', 'Layers', 'Leaf']
-  },
-  */
+type ProductId = keyof Dict['products']['items'];
+
+// Shared product data. Title, subtitle, description, collections and features
+// come from t.products.items[id] in the dictionaries.
+//
+// Italian Decorative Paint (p1) - hidden for now. To restore: add a p1 entry here
+// (image: '/assets/showroom-001.jpg', technicalIcons: ['Droplets', 'ShieldCheck', 'Layers', 'Leaf']),
+// add p1 text to products.items in i18n/en.ts AND i18n/fr.ts (EN: 'Italian Decorative Paint',
+// 'Artistic Finishes', collections Klondike Light, Sabulador, Steavel, Valsatin, Rococo Stucco
+// Veneziano, Meteore 8, Meteore 10 Cemento; features Washable, Durable, Unique Texture,
+// Eco-friendly Base), then restore the route in App.tsx, a menu item above (+ its label in
+// nav.productLinks) and 'p1' in components/ProductModal.tsx.
+const PRODUCT_BASE: { id: ProductId; image: string; technicalIcons?: string[] }[] = [
   {
     id: 'p2',
-    title: 'Premium Vinyl Wrap',
-    subtitle: 'Architectural Film',
-    description: 'High-durability architectural film for walls, furniture, and elevators. A perfect renovation solution.',
     image: getAssetPath('/assets/showroom-002.jpg'),
-    subProducts: [
-      'Basic', 'Wood', 'Natural', 'Stone & Marble'
-    ],
-    features: [
-      'Air-channeled adhesive',
-      'Fire retardant (Class A)',
-      'High-durability (10+ years)',
-      'Antibacterial & Antifungal',
-      'Sustainable'
-    ],
     technicalIcons: ['Wind', 'Flame', 'Clock', 'ShieldCheck', 'Leaf']
   },
   {
-    id: 'p3',
-    title: '3D Wallpaper',
-    subtitle: 'Coming Soon',
-    description: 'Our 3D wallpaper collection is coming soon. Contact us or visit the showroom to learn more.',
+    id: 'p3', // 3D Wallpaper - coming soon
     image: getAssetPath('/assets/showroom-003.jpg'),
-    features: [],
   },
   {
     id: 'p4',
-    title: 'Modern Wall Panel',
-    subtitle: 'Composite Material Collection',
-    description: 'Modern composite panels for walls & interior details. Lightweight, durable solutions with modern textures and decorative depth.',
     image: getAssetPath('/assets/Wall-Panel/PS-wall-panel/WallPanel-PS-1.jpg'),
-    subProducts: [
-      'PS 3D Wall Panels', 'WPC 3D Wall Panels', 'PS Baseboards', 'Wall Moulding'
-    ],
-    features: ['Waterproof', 'Eco-Friendly', 'Scratch-Resistant', 'High Strength', 'Anti-Moth', 'Real Texture'],
     technicalIcons: ['Droplets', 'Leaf', 'ShieldCheck', 'Zap', 'BugOff', 'Layers']
   },
   {
     id: 'p5',
-    title: 'Waterproof Panel',
-    subtitle: 'For Showers, Wet Areas & Feature Walls',
-    description: 'Seamless waterproof panels for showers, tubs, and wet areas. Clean design with easy installation and maintenance.',
     image: getAssetPath('/assets/Waterproof-Wall-Panel/Waterproof-Wall-Panel-2.png'),
-    features: ['100% Waterproof', 'Grout-free', 'Easy Installation', 'Lightweight'],
     technicalIcons: ['Droplets', 'Sparkles', 'Zap', 'Feather']
   },
   {
     id: 'p6',
-    title: 'Soundproof Panel',
-    subtitle: 'Sound Control with Modern Design',
-    description: 'Reduce noise and improve acoustic comfort while enhancing your interior. Warm, contemporary design for modern spaces.',
     image: getAssetPath('/assets/Soundproof-Wall-Panel/Soundproof-Wall-Panel-1.jpg'),
-    features: ['Sound Absorption', 'Noise Reduction', 'Modern Aesthetic', 'Easy Installation'],
     technicalIcons: ['Volume2', 'Waves', 'Palette', 'Wrench']
   },
   {
     id: 'p7',
-    title: 'Composite Decking',
-    subtitle: 'Exterior Decking Solutions',
-    description: 'Durable WPC composite decking combining natural wood appearance with weather resistance and low maintenance for outdoor living.',
     image: getAssetPath('/assets/Composite-Decking/Composite-Decking-1.jpg'),
-    features: ['Natural Wood Look', 'Weather Resistant', 'Slip-Resistant', 'Low Maintenance'],
     technicalIcons: ['TreeDeciduous', 'CloudRain', 'ShieldCheck', 'Wrench']
   },
   {
     id: 'p8',
-    title: 'Composite Siding',
-    subtitle: 'Long Lasting Protection with Modern Design',
-    description: 'Durable WPC composite siding for outdoor façades. Natural wood look with weather resistance and low maintenance.',
     image: getAssetPath('/assets/Composite-Siding/Composite-Siding-1.png'),
-    features: ['Weather Resistant', 'Low Maintenance', 'Thermal Insulation', 'Eco-Friendly'],
     technicalIcons: ['CloudRain', 'Wrench', 'Waves', 'Leaf']
   }
 ];
 
-export const GALLERY_ITEMS: GalleryItem[] = [
-  { id: 'g1', category: 'Residential', image: getAssetPath('/assets/gallery-001.jpg'), title: 'Luxury Living Room' },
-  { id: 'g2', category: 'Commercial', image: getAssetPath('/assets/gallery-002.jpg'), title: 'Office Lobby' },
-  { id: 'g3', category: 'Residential', image: getAssetPath('/assets/gallery-003.jpg'), title: 'Modern Kitchen' },
-  { id: 'g4', category: 'BeforeAfter', image: getAssetPath('/assets/gallery-004.jpg'), title: 'Bedroom Renovation' },
-  { id: 'g5', category: 'Commercial', image: getAssetPath('/assets/gallery-005.jpg'), title: 'Hotel Corridor' },
-  { id: 'g6', category: 'Residential', image: getAssetPath('/assets/gallery-006.jpg'), title: 'Bright Hallway' },
+export const getProducts = (t: Dict): Product[] =>
+  PRODUCT_BASE.map((base) => {
+    const text = t.products.items[base.id];
+    return {
+      ...base,
+      title: text.title,
+      subtitle: text.subtitle,
+      description: text.description,
+      features: text.features,
+      subProducts: text.subProducts.length > 0 ? text.subProducts : undefined,
+    };
+  });
+
+type GalleryId = keyof Dict['gallery']['items'];
+
+// Titles come from t.gallery.items[id].
+const GALLERY_BASE: { id: GalleryId; category: GalleryItem['category']; image: string }[] = [
+  { id: 'g1', category: 'Residential', image: getAssetPath('/assets/gallery-001.jpg') },
+  { id: 'g2', category: 'Commercial', image: getAssetPath('/assets/gallery-002.jpg') },
+  { id: 'g3', category: 'Residential', image: getAssetPath('/assets/gallery-003.jpg') },
+  { id: 'g4', category: 'BeforeAfter', image: getAssetPath('/assets/gallery-004.jpg') },
+  { id: 'g5', category: 'Commercial', image: getAssetPath('/assets/gallery-005.jpg') },
+  { id: 'g6', category: 'Residential', image: getAssetPath('/assets/gallery-006.jpg') },
 ];
+
+export const getGalleryItems = (t: Dict): GalleryItem[] =>
+  GALLERY_BASE.map((item) => ({ ...item, title: t.gallery.items[item.id] }));
