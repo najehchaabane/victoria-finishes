@@ -1,13 +1,12 @@
+import type { Dict } from '../i18n/en';
+
 export interface Benefit {
   text: string;
   icon: string;
 }
 
-export const COMPOSITE_DECKING_BENEFITS: Benefit[] = [
-  { text: 'Natural wood appearance', icon: 'TreeDeciduous' },
-  { text: 'Weather & moisture resistant', icon: 'CloudRain' },
-  { text: 'Slip-resistant surface', icon: 'ShieldCheck' },
-  { text: 'Eco-friendly composite material', icon: 'Leaf' },
-  { text: 'Low maintenance', icon: 'Wrench' },
-  { text: 'Durable', icon: 'Shield' }
-];
+// Text lives in t.decking.benefits (i18n/en.ts and i18n/fr.ts); icons are listed in the same order.
+const ICONS = ['TreeDeciduous', 'CloudRain', 'ShieldCheck', 'Leaf', 'Wrench', 'Shield'];
+
+export const getCompositeDeckingBenefits = (t: Dict): Benefit[] =>
+  t.decking.benefits.map((text, i) => ({ text, icon: ICONS[i] ?? 'CheckCircle2' }));

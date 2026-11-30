@@ -4,6 +4,7 @@ import { LiquidGlass } from '@liquidglass/react';
 import { getAssetPath } from '../utils/paths';
 import GalleryModal from './GalleryModal';
 import { GalleryItem } from '../types';
+import { useLang } from '../i18n/LanguageContext';
 
 interface ProductGalleryProps {
   title: string;
@@ -24,19 +25,24 @@ const ProductGallery: React.FC<ProductGalleryProps> = ({
   preserveAspectRatio = false,
   videoUrl
 }) => {
+  const { t } = useLang();
+  // Category keys stay in English (they match the image data); only the visible label is translated
+  const categoryLabel = (category: string) =>
+    t.galleryCategories[category as keyof typeof t.galleryCategories] ?? category;
   const [filter, setFilter] = useState('All');
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
 
-  const galleryItems: GalleryItem[] = images.map((img, index) => ({
+  const galleryItems: (GalleryItem & { categoryKey: string })[] = images.map((img, index) => ({
     id: `gallery-${index}`,
     category: img.category as any,
     image: `${basePath}/${img.filename}`,
-    title: img.category
+    title: categoryLabel(img.category),
+    categoryKey: img.category
   }));
 
   const filteredItems = filter === 'All'
     ? galleryItems
-    : galleryItems.filter(item => item.title === filter);
+    : galleryItems.filter(item => item.categoryKey === filter);
 
   // Create varied grid spans optimized to fill all space
   // Ensures minimum 2 rows and all 6 columns are covered with no white spaces
@@ -108,7 +114,7 @@ const ProductGallery: React.FC<ProductGalleryProps> = ({
                   : 'bg-white text-gray-500 border-2 border-gray-200 hover:border-gold hover:text-gold'
               }`}
             >
-              {f}
+              {categoryLabel(f)}
             </button>
           ))}
         </div>
@@ -169,7 +175,7 @@ const ProductGallery: React.FC<ProductGalleryProps> = ({
 
         {filteredItems.length === 0 && (
           <div className="text-center py-20">
-            <p className="text-gray-400 text-lg">No images found for this filter.</p>
+            <p className="text-gray-400 text-lg">{t.common.noImagesForFilter}</p>
           </div>
         )}
 
@@ -195,7 +201,7 @@ const ProductGallery: React.FC<ProductGalleryProps> = ({
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-sans font-medium text-gold leading-tight">
-              Product Demo
+              {t.common.productDemo}
             </h2>
           </motion.div>
           <motion.div
@@ -208,7 +214,7 @@ const ProductGallery: React.FC<ProductGalleryProps> = ({
             <div className="relative w-full rounded-xl overflow-hidden shadow-2xl" style={{ paddingBottom: '56.25%' }}>
               <iframe
                 src={videoUrl.replace('watch?v=', 'embed/')}
-                title="Product Video"
+                title={t.common.productVideo}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="absolute inset-0 w-full h-full"

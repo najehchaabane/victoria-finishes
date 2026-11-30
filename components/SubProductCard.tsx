@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { LiquidGlass } from '@liquidglass/react';
+import { useLang } from '../i18n/LanguageContext';
 
 interface SubProduct {
   id: string;
@@ -18,6 +19,7 @@ interface SubProductCardProps {
 
 const SubProductCard: React.FC<SubProductCardProps> = ({ subProduct, index, onClick, firstImage }) => {
   const imagePath = firstImage;
+  const { t } = useLang();
 
   return (
     <motion.div
@@ -54,7 +56,7 @@ const SubProductCard: React.FC<SubProductCardProps> = ({ subProduct, index, onCl
 
             <div className="mt-4 opacity-0 max-h-0 overflow-hidden translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:max-h-20 group-hover:translate-y-0">
               <span className="inline-block px-6 py-2 bg-gold text-white text-xs font-bold uppercase tracking-widest rounded">
-                View Details
+                {t.common.viewDetails}
               </span>
             </div>
           </div>

@@ -1,13 +1,12 @@
+import type { Dict } from '../i18n/en';
+
 export interface Benefit {
   text: string;
   icon: string;
 }
 
-export const SOUNDPROOF_PANEL_BENEFITS: Benefit[] = [
-  { text: 'Sound absorption & noise reduction', icon: 'Volume2' },
-  { text: 'Improves acoustic comfort (reduces echo and reverberation)', icon: 'Waves' },
-  { text: 'Warm, modern aesthetic', icon: 'Palette' },
-  { text: 'Enhances interior atmosphere', icon: 'Sparkles' },
-  { text: 'Suitable for walls and feature areas', icon: 'LayoutGrid' },
-  { text: 'Clean installation – no heavy renovation', icon: 'Wrench' }
-];
+// Text lives in t.soundproof.benefits (i18n/en.ts and i18n/fr.ts); icons are listed in the same order.
+const ICONS = ['Volume2', 'Waves', 'Palette', 'Sparkles', 'LayoutGrid', 'Wrench'];
+
+export const getSoundproofPanelBenefits = (t: Dict): Benefit[] =>
+  t.soundproof.benefits.map((text, i) => ({ text, icon: ICONS[i] ?? 'CheckCircle2' }));

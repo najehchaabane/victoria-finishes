@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
-import { VINYL_WRAP_SUBPRODUCTS, VINYL_WRAP_BENEFITS, VINYL_WRAP_APPLICATIONS, VINYL_WRAP_SURFACES } from '../data/vinylWrapProducts';
+import { getVinylWrapSubProducts, getVinylWrapBenefits, getVinylWrapApplications, getVinylWrapSurfaces } from '../data/vinylWrapProducts';
+import { useLang } from '../i18n/LanguageContext';
 import SubProductCard from '../components/SubProductCard';
 import SubProductModal from '../components/SubProductModal';
 import ProductGallery from '../components/ProductGallery';
@@ -13,6 +14,11 @@ import type { VinylWrapSubProduct } from '../data/vinylWrapProducts';
 
 const VinylWrap: React.FC = () => {
   const navigate = useNavigate();
+  const { t, localePath } = useLang();
+  const VINYL_WRAP_SUBPRODUCTS = getVinylWrapSubProducts(t);
+  const VINYL_WRAP_BENEFITS = getVinylWrapBenefits(t);
+  const VINYL_WRAP_APPLICATIONS = getVinylWrapApplications(t);
+  const VINYL_WRAP_SURFACES = getVinylWrapSurfaces(t);
   const [selectedSubProduct, setSelectedSubProduct] = useState<VinylWrapSubProduct | null>(null);
   const [modalImages, setModalImages] = useState<string[]>([]);
   const [currentSection, setCurrentSection] = useState(0);
@@ -79,7 +85,7 @@ const VinylWrap: React.FC = () => {
               transition={{ duration: 0.6 }}
               className="text-gold text-lg font-bold tracking-[0.25em] uppercase mb-5"
             >
-              Premium Vinyl Wrap Collection
+              {t.vinyl.eyebrow}
             </motion.h4>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -88,7 +94,7 @@ const VinylWrap: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl md:text-5xl lg:text-5xl font-serif font-bold text-charcoal mb-4 leading-tight"
             >
-              ARCHITECTURAL INTERIOR FILM<br />
+              {t.vinyl.title}<br />
             </motion.h2>
             <motion.h3
               initial={{ opacity: 0, y: 20 }}
@@ -97,7 +103,7 @@ const VinylWrap: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-2xl md:text-2xl lg:text-4xl font-serif font-bold text-charcoal mb-4 leading-tight"
             >
-              FOR WALLS, FURNITURE, ELEVATORS & MORE!
+              {t.vinyl.subtitle}
             </motion.h3>
 
             <motion.p
@@ -107,7 +113,7 @@ const VinylWrap: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto"
             >
-              Architectural vinyl film used to renovate and enhance the appearance of various surfaces within commercial and residential properties. The film comes in a wide range of patterns, colors, and textures, allowing creation of unique and visually appealing spaces.
+              {t.vinyl.intro}
             </motion.p>
           </div>
 
@@ -153,7 +159,7 @@ const VinylWrap: React.FC = () => {
             className="max-w-5xl mx-auto text-center"
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-8 leading-tight">
-              About Our Vinyl Wrap
+              {t.vinyl.aboutTitle}
             </h2>
             <div className="space-y-6 text-lg md:text-xl text-white/95 leading-relaxed">
               <motion.p
@@ -163,10 +169,7 @@ const VinylWrap: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="drop-shadow-lg"
               >
-                Our vinyl wrap is a self-adhesive, stretchable architectural finish that allows you
-                to refinish interior surfaces without replacing them. Trusted by interior
-                designers, installers, and fabricators, it's applied directly to doors, walls, cabinets,
-                furniture, and even ceilings.
+                {t.vinyl.about1}
               </motion.p>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -175,8 +178,7 @@ const VinylWrap: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="drop-shadow-lg"
               >
-                Whether you want the look of natural wood, luxurious
-                marble, or high-gloss metal, Bodaq offers a wide variety of patterns and textures.
+                {t.vinyl.about2}
               </motion.p>
             </div>
           </motion.div>
@@ -194,7 +196,7 @@ const VinylWrap: React.FC = () => {
             className="text-center mb-12"
           >
             <h3 className="text-gold text-sm font-bold tracking-[0.3em] uppercase mb-3">
-              Premium Quality
+              {t.common.premiumQuality}
             </h3>
             <AnimatePresence mode="wait">
               <motion.h2
@@ -205,9 +207,9 @@ const VinylWrap: React.FC = () => {
                 transition={{ duration: 0.5 }}
                 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-charcoal mb-4"
               >
-                {currentSection === 0 && "Why Should I Choose Bodaq Interior Film?"}
-                {currentSection === 1 && "Where Can Vinyl Film Be Used?"}
-                {currentSection === 2 && "What Surfaces Can It Wrap?"}
+                {currentSection === 0 && t.vinyl.sectionBenefits}
+                {currentSection === 1 && t.vinyl.sectionApplications}
+                {currentSection === 2 && t.vinyl.sectionSurfaces}
               </motion.h2>
             </AnimatePresence>
           </motion.div>
@@ -221,7 +223,7 @@ const VinylWrap: React.FC = () => {
                 className={`h-2 rounded-full transition-all duration-300 ${
                   currentSection === index ? 'w-12 bg-gold' : 'w-2 bg-gray-300'
                 }`}
-                aria-label={`Go to section ${index + 1}`}
+                aria-label={`${t.common.goToSection} ${index + 1}`}
               />
             ))}
           </div>
@@ -361,7 +363,7 @@ const VinylWrap: React.FC = () => {
                       className="max-w-3xl mx-auto"
                     >
                       <p className="text-sm text-gray-600 italic bg-gold/5 p-5 rounded-lg border-l-4 border-gold text-center">
-                        <strong>Note:</strong> Proper surface preparation is essential — sanding and priming may be required for best adhesion.
+                        <strong>{t.common.note}</strong> {t.vinyl.surfaceNote}
                       </p>
                     </motion.div>
                   </div>
@@ -376,8 +378,8 @@ const VinylWrap: React.FC = () => {
 
       {/* Gallery Section */}
       <ProductGallery
-        title="Explore Our Gallery"
-        subtitle="Browse our collection of photos, videos, and catalogues showcasing inspiring interior transformations"
+        title={t.common.exploreGallery}
+        subtitle={t.vinyl.gallerySubtitle}
         filters={['All', 'Basic', 'Wood', 'Natural', 'Marble', 'Before/After']}
         images={galleryImages}
         basePath={getAssetPath('/assets/Bodaq-Vinyl-Wap')}
@@ -389,7 +391,7 @@ const VinylWrap: React.FC = () => {
         subProduct={selectedSubProduct}
         images={modalImages}
         onClose={handleCloseModal}
-        productCategoryName="Premium Vinyl Wrap"
+        productCategoryName={t.vinyl.modalCategory}
       />
 
       {/* CTA Section */}
@@ -403,16 +405,16 @@ const VinylWrap: React.FC = () => {
             className="text-center text-charcoal"
           >
             <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">
-              Ready to Transform Your Space?
+              {t.common.ctaTransform}
             </h3>
             <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-lg">
-              Book a consultation with our experts to discuss your project and explore our Premium Vinyl Wrap collection.
+              {t.vinyl.ctaText}
             </p>
             <button
-              onClick={() => navigate('/#showroom')}
+              onClick={() => navigate(localePath('/#showroom'))}
               className="bg-gold text-white px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-charcoal transition-colors rounded-lg shadow-lg"
             >
-              Book Consultation
+              {t.common.bookConsultation}
             </button>
           </motion.div>
         </div>

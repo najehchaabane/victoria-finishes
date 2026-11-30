@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { WATERPROOF_PANEL_BENEFITS } from '../data/waterproofPanelData';
+import { getWaterproofPanelBenefits } from '../data/waterproofPanelData';
+import { useLang } from '../i18n/LanguageContext';
 import BenefitIcon from '../components/BenefitIcon';
 import GalleryModal from '../components/GalleryModal';
 import { WATERPROOF_PANEL_GALLERY_IMAGES } from '../utils/waterproofPanelImages';
@@ -10,6 +11,8 @@ import { GalleryItem } from '../types';
 
 const WaterproofPanel: React.FC = () => {
   const navigate = useNavigate();
+  const { t, localePath } = useLang();
+  const WATERPROOF_PANEL_BENEFITS = getWaterproofPanelBenefits(t);
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
 
   // Prepare gallery images
@@ -17,7 +20,7 @@ const WaterproofPanel: React.FC = () => {
     id: `waterproof-${index}`,
     category: 'All' as any,
     image: getAssetPath(`/assets/Waterproof-Wall-Panel/${name}`),
-    title: 'Waterproof Panel'
+    title: t.waterproof.imageAlt
   }));
 
   return (
@@ -33,7 +36,7 @@ const WaterproofPanel: React.FC = () => {
               transition={{ duration: 0.6 }}
               className="text-gold text-lg font-bold tracking-[0.25em] uppercase mb-5"
             >
-              Waterproof Wall Panel Collection
+              {t.waterproof.eyebrow}
             </motion.h4>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -42,7 +45,7 @@ const WaterproofPanel: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl md:text-5xl lg:text-5xl font-serif font-bold text-charcoal mb-4 leading-tight"
             >
-              QUICK BATH WALL PANELS
+              {t.waterproof.title}
             </motion.h2>
             <motion.h3
               initial={{ opacity: 0, y: 20 }}
@@ -51,7 +54,7 @@ const WaterproofPanel: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-2xl md:text-2xl lg:text-4xl font-serif font-bold text-charcoal mb-4 leading-tight"
             >
-              FOR SHOWERS, WET AREAS & FEATURE WALLS
+              {t.waterproof.subtitle}
             </motion.h3>
 
             <motion.p
@@ -61,7 +64,7 @@ const WaterproofPanel: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-gray-600 text-base md:text-lg max-w-4xl mx-auto leading-relaxed"
             >
-              Waterproof wall panels designed for wet areas, providing a clean, seamless, and durable solution for showers, tubs, backsplashes, and feature walls in residential and commercial spaces, with easy maintenance and long-lasting performance.
+              {t.waterproof.intro}
             </motion.p>
           </div>
         </div>
@@ -88,7 +91,7 @@ const WaterproofPanel: React.FC = () => {
             className="max-w-5xl mx-auto text-center"
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-8 leading-tight">
-              Seamless. Waterproof. Beautiful.
+              {t.waterproof.aboutTitle}
             </h2>
             <div className="space-y-6 text-lg md:text-xl text-white/95 leading-relaxed">
               <motion.p
@@ -98,7 +101,7 @@ const WaterproofPanel: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="drop-shadow-lg"
               >
-                Transform your bathrooms and wet areas with grout-free, 100% waterproof panels that combine durability with sophisticated design. Perfect for showers, tub surrounds, backsplashes, and feature walls.
+                {t.waterproof.about}
               </motion.p>
             </div>
           </motion.div>
@@ -116,12 +119,12 @@ const WaterproofPanel: React.FC = () => {
             className="text-center mb-12"
           >
             <h3 className="text-gold text-sm font-bold tracking-[0.3em] uppercase mb-3">
-              Premium Quality
+              {t.common.premiumQuality}
             </h3>
             <motion.h2
               className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-charcoal mb-4"
             >
-              Key Benefits
+              {t.common.keyBenefits}
             </motion.h2>
           </motion.div>
 
@@ -173,10 +176,10 @@ const WaterproofPanel: React.FC = () => {
         <div className="container mx-auto px-6">
           <div className="text-center mb-12">
             <h4 className="text-gold text-lg font-bold tracking-[0.25em] uppercase mb-5">
-              Explore Our Gallery
+              {t.common.exploreGallery}
             </h4>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-charcoal mb-6 leading-tight">
-              Browse our collection of waterproof panel installations showcasing wet area solutions and design possibilities
+              {t.waterproof.gallerySubtitle}
             </h2>
           </div>
 
@@ -227,7 +230,7 @@ const WaterproofPanel: React.FC = () => {
             className="text-center mb-12"
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-sans font-medium text-gold leading-tight">
-              Product Demo
+              {t.common.productDemo}
             </h2>
           </motion.div>
           <motion.div
@@ -240,7 +243,7 @@ const WaterproofPanel: React.FC = () => {
             <div className="relative w-full rounded-xl overflow-hidden shadow-2xl" style={{ paddingBottom: '56.25%' }}>
               <iframe
                 src="https://www.youtube.com/embed/c7hv9kdkZjM"
-                title="Product Video"
+                title={t.common.productVideo}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 className="absolute inset-0 w-full h-full"
@@ -261,16 +264,16 @@ const WaterproofPanel: React.FC = () => {
             className="text-center text-charcoal"
           >
             <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">
-              Ready to Upgrade Your Wet Areas?
+              {t.waterproof.ctaTitle}
             </h3>
             <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-lg">
-              Book a consultation with our experts to discuss your project and explore our Waterproof Panel solutions.
+              {t.waterproof.ctaText}
             </p>
             <button
-              onClick={() => navigate('/#showroom')}
+              onClick={() => navigate(localePath('/#showroom'))}
               className="bg-gold text-white px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-charcoal transition-colors rounded-lg shadow-lg"
             >
-              Book Consultation
+              {t.common.bookConsultation}
             </button>
           </motion.div>
         </div>

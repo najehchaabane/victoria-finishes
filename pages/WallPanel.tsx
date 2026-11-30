@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { WALL_PANEL_SUBPRODUCTS, WALL_PANEL_BENEFITS } from '../data/wallPanelProducts';
+import { getWallPanelSubProducts, getWallPanelBenefits } from '../data/wallPanelProducts';
+import { useLang } from '../i18n/LanguageContext';
 import SubProductCard from '../components/SubProductCard';
 import SubProductModal from '../components/SubProductModal';
 import BenefitIcon from '../components/BenefitIcon';
@@ -11,6 +12,9 @@ import type { WallPanelSubProduct } from '../data/wallPanelProducts';
 
 const WallPanel: React.FC = () => {
   const navigate = useNavigate();
+  const { t, localePath } = useLang();
+  const WALL_PANEL_SUBPRODUCTS = getWallPanelSubProducts(t);
+  const WALL_PANEL_BENEFITS = getWallPanelBenefits(t);
   const [selectedSubProduct, setSelectedSubProduct] = useState<WallPanelSubProduct | null>(null);
   const [modalImages, setModalImages] = useState<string[]>([]);
   const [currentSection, setCurrentSection] = useState(0);
@@ -53,7 +57,7 @@ const WallPanel: React.FC = () => {
               transition={{ duration: 0.6 }}
               className="text-gold text-lg font-bold tracking-[0.25em] uppercase mb-5"
             >
-              Composite Material Collection
+              {t.wallPanel.eyebrow}
             </motion.h4>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -62,7 +66,7 @@ const WallPanel: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl md:text-5xl lg:text-5xl font-serif font-bold text-charcoal mb-4 leading-tight"
             >
-              MODERN COMPOSITE PANELS
+              {t.wallPanel.title}
             </motion.h2>
             <motion.h3
               initial={{ opacity: 0, y: 20 }}
@@ -71,7 +75,7 @@ const WallPanel: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="text-2xl md:text-2xl lg:text-4xl font-serif font-bold text-charcoal mb-4 leading-tight"
             >
-              FOR WALLS & INTERIOR DETAILS
+              {t.wallPanel.subtitle}
             </motion.h3>
 
             <motion.p
@@ -81,7 +85,7 @@ const WallPanel: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto"
             >
-              Composite material solutions used to renovate and enhance interior surfaces with modern textures, decorative depth, and refined finishes
+              {t.wallPanel.intro}
             </motion.p>
           </div>
 
@@ -127,7 +131,7 @@ const WallPanel: React.FC = () => {
             className="max-w-5xl mx-auto text-center"
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-8 leading-tight">
-              About Our Composite Material
+              {t.wallPanel.aboutTitle}
             </h2>
             <div className="space-y-6 text-lg md:text-xl text-white/95 leading-relaxed">
               <motion.p
@@ -137,7 +141,7 @@ const WallPanel: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="drop-shadow-lg"
               >
-                Our composite material solutions are designed to enhance interior spaces with modern textures, decorative depth, and refined finishes. Lightweight and easy to install, they provide an efficient way to upgrade walls, ceilings, and transitions without heavy renovation, making them ideal for both residential and commercial environments.
+                {t.wallPanel.about}
               </motion.p>
             </div>
           </motion.div>
@@ -155,12 +159,12 @@ const WallPanel: React.FC = () => {
             className="text-center mb-12"
           >
             <h3 className="text-gold text-sm font-bold tracking-[0.3em] uppercase mb-3">
-              Premium Quality
+              {t.common.premiumQuality}
             </h3>
             <motion.h2
               className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-charcoal mb-4"
             >
-              Key Benefits
+              {t.common.keyBenefits}
             </motion.h2>
           </motion.div>
 
@@ -210,7 +214,7 @@ const WallPanel: React.FC = () => {
         subProduct={selectedSubProduct}
         images={modalImages}
         onClose={handleCloseModal}
-        productCategoryName="Modern Composite Panels"
+        productCategoryName={t.wallPanel.modalCategory}
       />
 
       {/* CTA Section */}
@@ -224,16 +228,16 @@ const WallPanel: React.FC = () => {
             className="text-center text-charcoal"
           >
             <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">
-              Ready to Transform Your Space?
+              {t.common.ctaTransform}
             </h3>
             <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-lg">
-              Book a consultation with our experts to discuss your project and explore our Composite Panel collection.
+              {t.wallPanel.ctaText}
             </p>
             <button
-              onClick={() => navigate('/#showroom')}
+              onClick={() => navigate(localePath('/#showroom'))}
               className="bg-gold text-white px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-charcoal transition-colors rounded-lg shadow-lg"
             >
-              Book Consultation
+              {t.common.bookConsultation}
             </button>
           </motion.div>
         </div>

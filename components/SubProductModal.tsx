@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useLang } from '../i18n/LanguageContext';
 
 interface SubProduct {
   id: string;
@@ -25,6 +26,7 @@ const SubProductModal: React.FC<SubProductModalProps> = ({ subProduct, images, o
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [direction, setDirection] = useState(0);
   const navigate = useNavigate();
+  const { t, localePath } = useLang();
 
   const nextImage = () => {
     setDirection(1);
@@ -52,7 +54,7 @@ const SubProductModal: React.FC<SubProductModalProps> = ({ subProduct, images, o
 
   const handleBookConsultation = () => {
     onClose();
-    navigate('/#showroom');
+    navigate(localePath('/#showroom'));
   };
 
   const slideVariants = {
@@ -145,7 +147,7 @@ const SubProductModal: React.FC<SubProductModalProps> = ({ subProduct, images, o
               </>
             ) : (
               <div className="w-full h-full flex items-center justify-center text-gray-400">
-                <p>No images available</p>
+                <p>{t.common.noImages}</p>
               </div>
             )}
           </div>
@@ -172,7 +174,7 @@ const SubProductModal: React.FC<SubProductModalProps> = ({ subProduct, images, o
 
             <div className="space-y-3 mb-4">
               <div>
-                <h5 className="font-serif font-bold text-charcoal mb-2 text-xs uppercase">Key Features</h5>
+                <h5 className="font-serif font-bold text-charcoal mb-2 text-xs uppercase">{t.common.keyFeatures}</h5>
                 <ul className="grid grid-cols-1 gap-1.5">
                   {subProduct.features.map((feature, index) => (
                     <li key={index} className="flex items-start gap-2 text-xs text-gray-700">
@@ -193,7 +195,7 @@ const SubProductModal: React.FC<SubProductModalProps> = ({ subProduct, images, o
                 className="flex items-center gap-2 text-gold hover:text-charcoal transition-colors text-xs mb-4"
               >
                 <ExternalLink size={14} />
-                <span>View manufacturer's details & catalogue</span>
+                <span>{t.common.manufacturerLink}</span>
               </a>
             )}
 
@@ -203,7 +205,7 @@ const SubProductModal: React.FC<SubProductModalProps> = ({ subProduct, images, o
                 onClick={handleBookConsultation}
                 className="w-full text-center bg-charcoal text-white py-3 font-semibold uppercase tracking-wider text-xs hover:bg-gold transition-colors rounded-lg shadow-md"
               >
-                Book Consultation
+                {t.common.bookConsultation}
               </button>
             </div>
           </div>

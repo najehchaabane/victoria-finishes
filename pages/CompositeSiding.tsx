@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { COMPOSITE_SIDING_BENEFITS } from '../data/compositeSidingData';
+import { getCompositeSidingBenefits } from '../data/compositeSidingData';
+import { useLang } from '../i18n/LanguageContext';
 import BenefitIcon from '../components/BenefitIcon';
 import ProductGallery from '../components/ProductGallery';
 import { COMPOSITE_SIDING_GALLERY_IMAGES } from '../utils/compositeSidingImages';
@@ -9,6 +10,8 @@ import { getAssetPath } from '../utils/paths';
 
 const CompositeSiding: React.FC = () => {
   const navigate = useNavigate();
+  const { t, localePath } = useLang();
+  const COMPOSITE_SIDING_BENEFITS = getCompositeSidingBenefits(t);
 
   // Prepare gallery images
   const galleryImages = COMPOSITE_SIDING_GALLERY_IMAGES.map(name => ({
@@ -29,7 +32,7 @@ const CompositeSiding: React.FC = () => {
               transition={{ duration: 0.6 }}
               className="text-gold text-lg font-bold tracking-[0.25em] uppercase mb-5"
             >
-              WPC Composite Siding
+              {t.siding.eyebrow}
             </motion.h4>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
@@ -38,7 +41,7 @@ const CompositeSiding: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-charcoal mb-6 leading-tight"
             >
-              LONG LASTING PROTECTION<br />WITH MODERN DESIGN
+              {t.siding.title1}<br />{t.siding.title2}
             </motion.h2>
 
             <motion.p
@@ -48,7 +51,7 @@ const CompositeSiding: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="text-gray-600 text-base md:text-lg max-w-4xl mx-auto leading-relaxed"
             >
-              Our WPC composite siding is a durable, low-maintenance solution designed for outdoor façades. It delivers the look of natural wood while offering long-term resistance to weather, moisture, and wear, without the need for ongoing upkeep.
+              {t.siding.intro}
             </motion.p>
           </div>
         </div>
@@ -75,7 +78,7 @@ const CompositeSiding: React.FC = () => {
             className="max-w-5xl mx-auto text-center"
           >
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-white mb-8 leading-tight">
-              Protect. Enhance. Endure.
+              {t.siding.aboutTitle}
             </h2>
             <div className="space-y-6 text-lg md:text-xl text-white/95 leading-relaxed">
               <motion.p
@@ -85,7 +88,7 @@ const CompositeSiding: React.FC = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="drop-shadow-lg"
               >
-                Transform your building's exterior with siding that combines the beauty of natural wood with the durability of advanced composite materials. Perfect for residential and commercial façades that demand lasting protection and modern style.
+                {t.siding.about}
               </motion.p>
             </div>
           </motion.div>
@@ -103,12 +106,12 @@ const CompositeSiding: React.FC = () => {
             className="text-center mb-12"
           >
             <h3 className="text-gold text-sm font-bold tracking-[0.3em] uppercase mb-3">
-              Premium Quality
+              {t.common.premiumQuality}
             </h3>
             <motion.h2
               className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-charcoal mb-4"
             >
-              Key Benefits
+              {t.common.keyBenefits}
             </motion.h2>
           </motion.div>
 
@@ -157,8 +160,8 @@ const CompositeSiding: React.FC = () => {
 
       {/* Gallery Section */}
       <ProductGallery
-        title="Explore Our Gallery"
-        subtitle="Browse our collection of composite siding installations showcasing exterior façade solutions"
+        title={t.common.exploreGallery}
+        subtitle={t.siding.gallerySubtitle}
         filters={['All']}
         images={galleryImages}
         basePath={getAssetPath('/assets/Composite-Siding')}
@@ -176,16 +179,16 @@ const CompositeSiding: React.FC = () => {
             className="text-center text-charcoal"
           >
             <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">
-              Ready to Protect Your Building?
+              {t.siding.ctaTitle}
             </h3>
             <p className="text-gray-600 mb-8 max-w-2xl mx-auto text-lg">
-              Book a consultation with our experts to discuss your project and explore our Composite Siding solutions.
+              {t.siding.ctaText}
             </p>
             <button
-              onClick={() => navigate('/#showroom')}
+              onClick={() => navigate(localePath('/#showroom'))}
               className="bg-gold text-white px-10 py-4 text-sm font-bold uppercase tracking-widest hover:bg-charcoal transition-colors rounded-lg shadow-lg"
             >
-              Book Consultation
+              {t.common.bookConsultation}
             </button>
           </motion.div>
         </div>
